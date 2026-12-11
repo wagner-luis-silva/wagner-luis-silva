@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wagner Luís Silva | Senior Salesforce Developer & Software Architect</title>
+    <meta name="description" content="Portfolio of Wagner Luís Silva - Senior Salesforce Developer with ~18 years of IT experience, specializing in Apex, LWC, Data Cloud, Integrations, and AI.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        sfBlue: '#00A1E0',
+                        sfDark: '#032D60',
+                        slateDark: '#0B1120',
+                        cardDark: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 161, 224, 0.5);
+            transform: translateY(-2px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38BDF8 0%, #00A1E0 50%, #818CF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lang-btn.active {
+            background-color: #00A1E0;
+            color: #020617;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <a href="#" class="font-mono text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-1.5 shrink-0">
+                <span class="text-sfBlue">&lt;</span>Wagner.Silva<span class="text-sfBlue">/&gt;</span>
+            </a>
+            
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                <a href="#about" data-i18n="nav_about" class="hover:text-sfBlue transition">About</a>
+                <a href="#expertise" data-i18n="nav_stack" class="hover:text-sfBlue transition">Tech Stack</a>
+                <a href="#architecture" data-i18n="nav_impact" class="hover:text-sfBlue transition">Key Impact</a>
+                <a href="#experience" data-i18n="nav_exp" class="hover:text-sfBlue transition">Experience</a>
+                <a href="#certifications" data-i18n="nav_certs" class="hover:text-sfBlue transition">Certifications</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Switcher -->
+                <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 text-xs font-mono" role="group" aria-label="Language selector">
+                    <button type="button" onclick="setLanguage('en')" id="btn-en" class="lang-btn active px-2 py-1 rounded-md text-slate-300 hover:text-white transition">EN</button>
+                    <button type="button" onclick="setLanguage('pt')" id="btn-pt" class="lang-btn px-2 py-1 rounded-md text-slate-300 hover:text-white transition">PT</button>
+                    <button type="button" onclick="setLanguage('es')" id="btn-es" class="lang-btn px-2 py-1 rounded-md text-slate-300 hover:text-white transition">ES</button>
+                </div>
+
+                <a href="https://www.linkedin.com/in/wagner-lu%C3%ADs-silva-169ba417b/?locale=en-US" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-2 bg-sfBlue hover:bg-sky-500 text-slate-950 font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg transition shadow-lg shadow-sky-500/20 shrink-0">
+                    <i class="fa-brands fa-linkedin text-base"></i>
+                    <span data-i18n="nav_connect" class="hidden sm:inline">Connect</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-sky-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-xs mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="hero_badge">Available for Senior & Lead Salesforce Roles (Remote / Global)</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                Wagner Luís Silva
+            </h1>
+            <h2 data-i18n="hero_subtitle" class="text-2xl sm:text-3xl font-bold gradient-text mb-6">
+                Senior Salesforce Developer & Enterprise Software Engineer
+            </h2>
+
+            <p data-i18n="hero_summary" class="max-w-3xl text-slate-300 text-lg leading-relaxed mb-8">
+                Nearly <strong class="text-white">18 years of IT engineering experience</strong> building mission-critical, scalable enterprise architectures across banking, financial services, and government sectors—including <strong class="text-white">6+ years specialized in the Salesforce ecosystem</strong> (Apex, LWC, Data Cloud, Experience Cloud, and REST integrations). Currently advancing applied AI expertise through a Postgraduate Specialization in <strong class="text-sky-400">Artificial & Computational Intelligence (UFV)</strong>.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 mb-12">
+                <a href="https://www.linkedin.com/in/wagner-lu%C3%ADs-silva-169ba417b/?locale=en-US" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-slate-200 font-semibold px-6 py-3 rounded-lg transition">
+                    <i class="fa-brands fa-linkedin text-lg text-[#0A66C2]"></i>
+                    <span data-i18n="hero_btn_linkedin">LinkedIn Profile</span>
+                </a>
+                <a href="#architecture"
+                   class="inline-flex items-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-white border border-slate-700 font-medium px-6 py-3 rounded-lg transition">
+                    <span data-i18n="hero_btn_explore">Explore Architectural Impact</span>
+                    <i class="fa-solid fa-arrow-down text-xs text-sky-400"></i>
+                </a>
+                <span class="inline-flex items-center gap-2 text-slate-400 text-sm px-2">
+                    <i class="fa-solid fa-location-dot text-sfBlue"></i>
+                    <span data-i18n="hero_location">Minas Gerais, Brazil (Global Distributed Teams)</span>
+                </span>
+            </div>
+
+            <!-- Key Metrics Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="glass-card p-5 rounded-xl">
+                    <div data-i18n="metric_1_val" class="text-3xl font-extrabold text-white mb-1">~18 Yrs</div>
+                    <div data-i18n="metric_1_lbl" class="text-xs font-mono text-slate-400 uppercase tracking-wider">Enterprise IT & Engineering</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div data-i18n="metric_2_val" class="text-3xl font-extrabold text-sfBlue mb-1">6+ Yrs</div>
+                    <div data-i18n="metric_2_lbl" class="text-xs font-mono text-slate-400 uppercase tracking-wider">Salesforce Ecosystem</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div class="text-3xl font-extrabold text-white mb-1">4x</div>
+                    <div data-i18n="metric_3_lbl" class="text-xs font-mono text-slate-400 uppercase tracking-wider">Salesforce & Copado Certified</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div data-i18n="metric_4_val" class="text-3xl font-extrabold text-indigo-400 mb-1">3 Regions</div>
+                    <div data-i18n="metric_4_lbl" class="text-xs font-mono text-slate-400 uppercase tracking-wider">NA, EMEA & APJ Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Technical Competencies -->
+    <section id="expertise" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <span data-i18n="stack_eyebrow" class="font-mono text-sfBlue text-sm uppercase tracking-wider">Technical Stack</span>
+                <h3 data-i18n="stack_title" class="text-3xl font-bold text-white mt-1">Core Competencies</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Salesforce -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-sky-500/10 text-sfBlue flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-brands fa-salesforce"></i>
+                    </div>
+                    <h4 data-i18n="stack_c1_title" class="text-lg font-bold text-white mb-3">Salesforce Ecosystem</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 text-sky-300 rounded text-xs font-mono">Apex</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-sky-300 rounded text-xs font-mono">LWC</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Salesforce Flow</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">SOQL / SOSL</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-sky-300 rounded text-xs font-mono">Data Cloud</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Sales Cloud</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Experience Cloud</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">FFLib Architecture</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Visualforce</span>
+                    </div>
+                </div>
+
+                <!-- Software Engineering -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h4 data-i18n="stack_c2_title" class="text-lg font-bold text-white mb-3">Software Architecture</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 text-indigo-300 rounded text-xs font-mono">REST APIs</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Microservices</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Java EE</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">System Architecture</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">OOP / Design Patterns</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Database Modeling</span>
+                    </div>
+                </div>
+
+                <!-- DevOps & Data -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <h4 data-i18n="stack_c3_title" class="text-lg font-bold text-white mb-3">DevOps & Databases</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 text-emerald-300 rounded text-xs font-mono">GitLab CI/CD</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-emerald-300 rounded text-xs font-mono">Copado</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Git / SVN</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Oracle</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">PostgreSQL</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">SQL Server</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">VS Code / Maven</span>
+                    </div>
+                </div>
+
+                <!-- AI & Agile -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h4 data-i18n="stack_c4_title" class="text-lg font-bold text-white mb-3">AI & Agile Delivery</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 text-purple-300 rounded text-xs font-mono">AI-Assisted Dev (Cursor)</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-purple-300 rounded text-xs font-mono">Applied AI & ML</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Scrum / Kanban</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Technical Leadership</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Jira</span>
+                        <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs font-mono">Global Teams</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Solutions / Architectural Case Studies -->
+    <section id="architecture" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <span data-i18n="arch_eyebrow" class="font-mono text-sfBlue text-sm uppercase tracking-wider">Enterprise Solutions</span>
+                <h3 data-i18n="arch_title" class="text-3xl font-bold text-white mt-1">Key Architectural Highlights</h3>
+                <p data-i18n="arch_subtitle" class="text-slate-400 mt-2 max-w-2xl">High-impact enterprise systems engineered for scalability, compliance, and multi-cloud integration.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="case1_tag" class="text-xs font-mono px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20">Digital Banking</span>
+                            <i class="fa-solid fa-building-columns text-slate-500"></i>
+                        </div>
+                        <h4 data-i18n="case1_title" class="text-xl font-bold text-white mb-3">Multi-Vertical Banking & Data Cloud Integration</h4>
+                        <p data-i18n="case1_desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Served as Technical Reference at <strong class="text-white">Inter</strong>, architecting Apex, LWC, and Flow solutions across payroll loans, mortgages, auto financing, SMB banking, and investments. Connected Sales, Experience, and Data Cloud to core banking microservices via resilient REST APIs.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-sky-400">
+                        <span>#DataCloud</span>
+                        <span>#LWC</span>
+                        <span>#RESTAPIs</span>
+                        <span>#GitLabCICD</span>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="case2_tag" class="text-xs font-mono px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">Global FinTech</span>
+                            <i class="fa-solid fa-globe text-slate-500"></i>
+                        </div>
+                        <h4 data-i18n="case2_title" class="text-xl font-bold text-white mb-3">DFS Financing Connect (Global Rollout)</h4>
+                        <p data-i18n="case2_desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Engineered international Sales Cloud quoting and financing workflows for <strong class="text-white">Dell Financial Services</strong>, supporting high-volume operations across North America (USA), EMEA, and APJ within globally distributed agile squads.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-sky-400">
+                        <span>#SalesCloud</span>
+                        <span>#Apex</span>
+                        <span>#GlobalScale</span>
+                        <span>#Agile</span>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="case3_tag" class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">GovTech & Enterprise</span>
+                            <i class="fa-solid fa-sitemap text-slate-500"></i>
+                        </div>
+                        <h4 data-i18n="case3_title" class="text-xl font-bold text-white mb-3">FFLib Enterprise Architecture (CREA-MG)</h4>
+                        <p data-i18n="case3_desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Designed and deployed custom Force.com administrative and technical management platforms (SGA & SGT) applying the <strong class="text-white">FFLib Enterprise Architecture</strong> pattern (Service, Domain, Selector layers) for maintainable, testable enterprise codebases.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-sky-400">
+                        <span>#FFLib</span>
+                        <span>#ForceCom</span>
+                        <span>#CleanArchitecture</span>
+                        <span>#SOQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-900/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-12">
+                <span data-i18n="exp_eyebrow" class="font-mono text-sfBlue text-sm uppercase tracking-wider">Career Trajectory</span>
+                <h3 data-i18n="exp_title" class="text-3xl font-bold text-white mt-1">Professional Experience</h3>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-sfBlue before:via-slate-700 before:to-transparent">
+                
+                <!-- Role 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-sfBlue bg-slateDark text-sfBlue shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-code text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span data-i18n="role1_date" class="font-mono text-xs text-sfBlue">Dec 2021 – Nov 2026</span>
+                            <span class="text-xs text-slate-400">Belo Horizonte, BR</span>
+                        </div>
+                        <h4 data-i18n="role1_title" class="text-lg font-bold text-white">Senior Salesforce Developer / Technical Reference</h4>
+                        <div data-i18n="role1_company" class="text-sm font-semibold text-orange-400 mb-3">Inter (Customer Intelligence & Banking Verticals)</div>
+                        <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                            <li data-i18n="role1_b1">Drove architecture decisions and custom Apex/LWC/Flow delivery for loans, mortgages, SMB banking, and investments.</li>
+                            <li data-i18n="role1_b2">Integrated Sales, Experience, and Data Cloud with core banking microservices via REST APIs.</li>
+                            <li data-i18n="role1_b3">Elevated code quality and release governance via GitLab CI/CD and AI-assisted development (Cursor).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-sky-500/60 bg-slateDark text-sky-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-cloud text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span data-i18n="role2_date" class="font-mono text-xs text-sky-400">Mar 2017 – Dec 2021</span>
+                            <span data-i18n="role2_loc" class="text-xs text-slate-400">Remote (Global)</span>
+                        </div>
+                        <h4 data-i18n="role2_title" class="text-lg font-bold text-white">Salesforce Developer</h4>
+                        <div data-i18n="role2_company" class="text-sm font-semibold text-sky-300 mb-3">Stefanini (Client: Dell Financial Services)</div>
+                        <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                            <li data-i18n="role2_b1">Engineered custom Sales Cloud solutions for Dell Financial Services across North America, EMEA, and APJ.</li>
+                            <li data-i18n="role2_b2">Enhanced the DFS Financing Connect application, optimizing international quoting and financing workflows.</li>
+                            <li data-i18n="role2_b3">Delivered within globally distributed Scrum teams under strict CI/CD pipelines.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-600 bg-slateDark text-slate-300 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-brands fa-java text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span data-i18n="role3_date" class="font-mono text-xs text-slate-400">Jan 2016 – Feb 2017</span>
+                            <span class="text-xs text-slate-400">Belo Horizonte, BR</span>
+                        </div>
+                        <h4 data-i18n="role3_title" class="text-lg font-bold text-white">Mid-Level Java Developer</h4>
+                        <div class="text-sm font-semibold text-indigo-400 mb-2">Engineering do Brasil</div>
+                        <p data-i18n="role3_desc" class="text-sm text-slate-300">
+                            Developed enterprise Java EE applications with Hibernate and PostgreSQL under Scrum, resolving technical debt and optimizing query performance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Role 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-600 bg-slateDark text-sfBlue shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-cubes text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span data-i18n="role4_date" class="font-mono text-xs text-slate-400">May 2014 – Dec 2015</span>
+                            <span class="text-xs text-slate-400">Belo Horizonte, BR</span>
+                        </div>
+                        <h4 data-i18n="role4_title" class="text-lg font-bold text-white">Salesforce Developer</h4>
+                        <div class="text-sm font-semibold text-sky-300 mb-2">Planejamento e Desenvolvimento (CREA-MG)</div>
+                        <p data-i18n="role4_desc" class="text-sm text-slate-300">
+                            Built core administrative and technical management systems (SGA & SGT) on Force.com using Apex, SOQL, and FFLib Enterprise Architecture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Earlier Foundation -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-700 bg-slateDark text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-server text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span data-i18n="role5_date" class="font-mono text-xs text-slate-400">Feb 2008 – May 2014</span>
+                            <span data-i18n="role5_loc" class="text-xs text-slate-400">Enterprise & Mining</span>
+                        </div>
+                        <h4 data-i18n="role5_title" class="text-lg font-bold text-white">Software Engineering Foundation (6+ Years)</h4>
+                        <div class="text-sm font-semibold text-slate-400 mb-2">Millenium Brasil • Axxiom • Algar Tech • Coffey (Vale Carajás)</div>
+                        <p data-i18n="role5_desc" class="text-sm text-slate-300">
+                            Solid background in Java EE (JSF, EJB, Hibernate, JBoss), C#, .NET, Oracle, and SQL Server, including mining management systems for Vale Carajás.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Education -->
+    <section id="certifications" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+            
+            <!-- Certifications -->
+            <div>
+                <span data-i18n="cert_eyebrow" class="font-mono text-sfBlue text-sm uppercase tracking-wider">Verified Credentials</span>
+                <h3 data-i18n="cert_title" class="text-2xl font-bold text-white mt-1 mb-6">Certifications</h3>
+                
+                <div class="space-y-4">
+                    <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-sky-500/15 text-sfBlue flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Salesforce Certified Platform Developer I</h4>
+                            <p data-i18n="cert1_desc" class="text-xs text-slate-400">Salesforce • Apex, LWC, Visualforce & Data Modeling</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-sky-500/15 text-sfBlue flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Salesforce Certified Platform App Builder</h4>
+                            <p data-i18n="cert2_desc" class="text-xs text-slate-400">Salesforce • Declarative Architecture, Flows & Security</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-sky-500/15 text-sfBlue flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Salesforce Certified Administrator</h4>
+                            <p data-i18n="cert3_desc" class="text-xs text-slate-400">Salesforce • Org Governance, Automation & Access Control</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-code-merge"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Copado Certified Fundamentals I</h4>
+                            <p data-i18n="cert4_desc" class="text-xs text-slate-400">Copado • Salesforce DevOps & Release Management</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education & Languages -->
+            <div>
+                <span data-i18n="edu_eyebrow" class="font-mono text-indigo-400 text-sm uppercase tracking-wider">Academic Background</span>
+                <h3 data-i18n="edu_title" class="text-2xl font-bold text-white mt-1 mb-6">Education & Languages</h3>
+
+                <div class="space-y-4">
+                    <div class="glass-card p-5 rounded-xl border-l-4 border-l-indigo-500">
+                        <span data-i18n="edu1_date" class="text-xs font-mono text-indigo-400">Mar 2026 – Present</span>
+                        <h4 data-i18n="edu1_title" class="font-bold text-white text-base mt-1">Postgraduate Specialization in Artificial Intelligence & Computational Intelligence</h4>
+                        <p class="text-sm text-slate-300 mt-1">Universidade Federal de Viçosa (UFV)</p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-xl">
+                        <span class="text-xs font-mono text-slate-400">2003 – 2007</span>
+                        <h4 data-i18n="edu2_title" class="font-bold text-white text-base mt-1">Bachelor's Degree in Information Systems</h4>
+                        <p class="text-sm text-slate-300 mt-1">Centro Universitário Presidente Antônio Carlos (UNIPAC)</p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-xl">
+                        <span class="text-xs font-mono text-slate-400">1998 – 2001</span>
+                        <h4 data-i18n="edu3_title" class="font-bold text-white text-base mt-1">Technical Diplomas in Informatics & Electronics</h4>
+                        <p class="text-sm text-slate-300 mt-1">EAFB & Instituto Tenente Ferreira</p>
+                    </div>
+
+                    <!-- Languages Box -->
+                    <div class="glass-card p-5 rounded-xl flex items-center justify-between gap-4">
+                        <div>
+                            <h4 data-i18n="lang_box_title" class="font-bold text-white text-sm">Languages</h4>
+                            <p data-i18n="lang_box_sub" class="text-xs text-slate-400 mt-0.5">International Collaboration Ready</p>
+                        </div>
+                        <div class="text-right text-sm">
+                            <div data-i18n="lang_pt" class="text-white font-medium">Portuguese <span class="text-xs text-slate-400">(Native)</span></div>
+                            <div data-i18n="lang_en" class="text-sky-400 font-medium">English <span class="text-xs text-slate-400">(Professional Working)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800 bg-[#070B14] text-center">
+        <div class="max-w-3xl mx-auto">
+            <h3 data-i18n="footer_title" class="text-2xl sm:text-3xl font-bold text-white mb-4">Looking for a Senior Salesforce Engineer?</h3>
+            <p data-i18n="footer_desc" class="text-slate-400 mb-8">
+                Let's discuss how my background in enterprise Salesforce architecture, banking integrations, and applied AI can add value to your engineering team.
+            </p>
+            <div class="flex justify-center gap-4 mb-10">
+                <a href="https://www.linkedin.com/in/wagner-lu%C3%ADs-silva-169ba417b/?locale=en-US" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-sfBlue hover:bg-sky-400 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition shadow-lg shadow-sky-500/25">
+                    <i class="fa-brands fa-linkedin text-xl"></i>
+                    <span data-i18n="footer_btn">Message me on LinkedIn</span>
+                </a>
+            </div>
+            <p data-i18n="footer_copy" class="text-xs text-slate-500 font-mono">
+                © 2026 Wagner Luís Silva. Built for Enterprise Salesforce & Software Architecture roles.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Internationalization (i18n) Script -->
+    <script>
+        const translations = {
+            en: {
+                page_title: "Wagner Luís Silva | Senior Salesforce Developer & Software Architect",
+                nav_about: "About",
+                nav_stack: "Tech Stack",
+                nav_impact: "Key Impact",
+                nav_exp: "Experience",
+                nav_certs: "Certifications",
+                nav_connect: "Connect",
+                hero_badge: "Available for Senior & Lead Salesforce Roles (Remote / Global)",
+                hero_subtitle: "Senior Salesforce Developer & Enterprise Software Engineer",
+                hero_summary: 'Nearly <strong class="text-white">18 years of IT engineering experience</strong> building mission-critical, scalable enterprise architectures across banking, financial services, and government sectors—including <strong class="text-white">6+ years specialized in the Salesforce ecosystem</strong> (Apex, LWC, Data Cloud, Experience Cloud, and REST integrations). Currently advancing applied AI expertise through a Postgraduate Specialization in <strong class="text-sky-400">Artificial & Computational Intelligence (UFV)</strong>.',
+                hero_btn_linkedin: "LinkedIn Profile",
+                hero_btn_explore: "Explore Architectural Impact",
+                hero_location: "Minas Gerais, Brazil (Global Distributed Teams)",
+                metric_1_val: "~18 Yrs",
+                metric_1_lbl: "Enterprise IT & Engineering",
+                metric_2_val: "6+ Yrs",
+                metric_2_lbl: "Salesforce Ecosystem",
+                metric_3_lbl: "Salesforce & Copado Certified",
+                metric_4_val: "3 Regions",
+                metric_4_lbl: "NA, EMEA & APJ Delivery",
+                stack_eyebrow: "Technical Stack",
+                stack_title: "Core Competencies",
+                stack_c1_title: "Salesforce Ecosystem",
+                stack_c2_title: "Software Architecture",
+                stack_c3_title: "DevOps & Databases",
+                stack_c4_title: "AI & Agile Delivery",
+                arch_eyebrow: "Enterprise Solutions",
+                arch_title: "Key Architectural Highlights",
+                arch_subtitle: "High-impact enterprise systems engineered for scalability, compliance, and multi-cloud integration.",
+                case1_tag: "Digital Banking",
+                case1_title: "Multi-Vertical Banking & Data Cloud Integration",
+                case1_desc: 'Served as Technical Reference at <strong class="text-white">Inter</strong>, architecting Apex, LWC, and Flow solutions across payroll loans, mortgages, auto financing, SMB banking, and investments. Connected Sales, Experience, and Data Cloud to core banking microservices via resilient REST APIs.',
+                case2_tag: "Global FinTech",
+                case2_title: "DFS Financing Connect (Global Rollout)",
+                case2_desc: 'Engineered international Sales Cloud quoting and financing workflows for <strong class="text-white">Dell Financial Services</strong>, supporting high-volume operations across North America (USA), EMEA, and APJ within globally distributed agile squads.',
+                case3_tag: "GovTech & Enterprise",
+                case3_title: "FFLib Enterprise Architecture (CREA-MG)",
+                case3_desc: 'Designed and deployed custom Force.com administrative and technical management platforms (SGA & SGT) applying the <strong class="text-white">FFLib Enterprise Architecture</strong> pattern (Service, Domain, Selector layers) for maintainable, testable enterprise codebases.',
+                exp_eyebrow: "Career Trajectory",
+                exp_title: "Professional Experience",
+                role1_date: "Dec 2021 – Nov 2026",
+                role1_title: "Senior Salesforce Developer / Technical Reference",
+                role1_company: "Inter (Customer Intelligence & Banking Verticals)",
+                role1_b1: "Drove architecture decisions and custom Apex/LWC/Flow delivery for loans, mortgages, SMB banking, and investments.",
+                role1_b2: "Integrated Sales, Experience, and Data Cloud with core banking microservices via REST APIs.",
+                role1_b3: "Elevated code quality and release governance via GitLab CI/CD and AI-assisted development (Cursor).",
+                role2_date: "Mar 2017 – Dec 2021",
+                role2_loc: "Remote (Global)",
+                role2_title: "Salesforce Developer",
+                role2_company: "Stefanini (Client: Dell Financial Services)",
+                role2_b1: "Engineered custom Sales Cloud solutions for Dell Financial Services across North America, EMEA, and APJ.",
+                role2_b2: "Enhanced the DFS Financing Connect application, optimizing international quoting and financing workflows.",
+                role2_b3: "Delivered within globally distributed Scrum teams under strict CI/CD pipelines.",
+                role3_date: "Jan 2016 – Feb 2017",
+                role3_title: "Mid-Level Java Developer",
+                role3_desc: "Developed enterprise Java EE applications with Hibernate and PostgreSQL under Scrum, resolving technical debt and optimizing query performance.",
+                role4_date: "May 2014 – Dec 2015",
+                role4_title: "Salesforce Developer",
+                role4_desc: "Built core administrative and technical management systems (SGA & SGT) on Force.com using Apex, SOQL, and FFLib Enterprise Architecture.",
+                role5_date: "Feb 2008 – May 2014",
+                role5_loc: "Enterprise & Mining",
+                role5_title: "Software Engineering Foundation (6+ Years)",
+                role5_desc: "Solid background in Java EE (JSF, EJB, Hibernate, JBoss), C#, .NET, Oracle, and SQL Server, including mining management systems for Vale Carajás.",
+                cert_eyebrow: "Verified Credentials",
+                cert_title: "Certifications",
+                cert1_desc: "Salesforce • Apex, LWC, Visualforce & Data Modeling",
+                cert2_desc: "Salesforce • Declarative Architecture, Flows & Security",
+                cert3_desc: "Salesforce • Org Governance, Automation & Access Control",
+                cert4_desc: "Copado • Salesforce DevOps & Release Management",
+                edu_eyebrow: "Academic Background",
+                edu_title: "Education & Languages",
+                edu1_date: "Mar 2026 – Present",
+                edu1_title: "Postgraduate Specialization in Artificial Intelligence & Computational Intelligence",
+                edu2_title: "Bachelor's Degree in Information Systems",
+                edu3_title: "Technical Diplomas in Informatics & Electronics",
+                lang_box_title: "Languages",
+                lang_box_sub: "International Collaboration Ready",
+                lang_pt: 'Portuguese <span class="text-xs text-slate-400">(Native)</span>',
+                lang_en: 'English <span class="text-xs text-slate-400">(Professional Working)</span>',
+                footer_title: "Looking for a Senior Salesforce Engineer?",
+                footer_desc: "Let's discuss how my background in enterprise Salesforce architecture, banking integrations, and applied AI can add value to your engineering team.",
+                footer_btn: "Message me on LinkedIn",
+                footer_copy: "© 2026 Wagner Luís Silva. Built for Enterprise Salesforce & Software Architecture roles."
+            },
+            pt: {
+                page_title: "Wagner Luís Silva | Desenvolvedor Salesforce Sênior & Arquiteto de Software",
+                nav_about: "Sobre",
+                nav_stack: "Competências",
+                nav_impact: "Projetos & Impacto",
+                nav_exp: "Experiência",
+                nav_certs: "Certificações",
+                nav_connect: "Conectar",
+                hero_badge: "Disponível para Posições Sênior / Tech Lead Salesforce (Remoto / Global)",
+                hero_subtitle: "Desenvolvedor Salesforce Sênior & Engenheiro de Software Corporativo",
+                hero_summary: 'Quase <strong class="text-white">18 anos de experiência em engenharia de TI</strong> construindo arquiteturas corporativas escaláveis e de missão crítica nos setores bancário, financeiro e governamental — incluindo <strong class="text-white">mais de 6 anos especializados no ecossistema Salesforce</strong> (Apex, LWC, Data Cloud, Experience Cloud e integrações REST). Atualmente cursando Pós-graduação em <strong class="text-sky-400">Inteligência Artificial e Computacional (UFV)</strong>.',
+                hero_btn_linkedin: "Perfil no LinkedIn",
+                hero_btn_explore: "Explorar Impacto Arquitetural",
+                hero_location: "Minas Gerais, Brasil (Equipes Globais Distribuídas)",
+                metric_1_val: "~18 Anos",
+                metric_1_lbl: "Engenharia de Software & TI",
+                metric_2_val: "6+ Anos",
+                metric_2_lbl: "Ecossistema Salesforce",
+                metric_3_lbl: "Certificações Salesforce & Copado",
+                metric_4_val: "3 Regiões",
+                metric_4_lbl: "Entregas NA, EMEA & APJ",
+                stack_eyebrow: "Stack Tecnológica",
+                stack_title: "Competências Técnicas",
+                stack_c1_title: "Ecossistema Salesforce",
+                stack_c2_title: "Arquitetura de Software",
+                stack_c3_title: "DevOps & Bancos de Dados",
+                stack_c4_title: "IA & Entrega Ágil",
+                arch_eyebrow: "Soluções Corporativas",
+                arch_title: "Destaques de Arquitetura",
+                arch_subtitle: "Sistemas corporativos de alto impacto projetados para escalabilidade, conformidade e integração multi-cloud.",
+                case1_tag: "Banking Digital",
+                case1_title: "Integração Bancária Multi-Vertical & Data Cloud",
+                case1_desc: 'Atuação como Referência Técnica no <strong class="text-white">Inter</strong>, arquitetando soluções em Apex, LWC e Flow para crédito consignado, imobiliário, financiamento auto, empresas (PJ) e investimentos. Integração entre Sales, Experience e Data Cloud com microsserviços bancários via APIs REST.',
+                case2_tag: "FinTech Global",
+                case2_title: "DFS Financing Connect (Escala Global)",
+                case2_desc: 'Desenvolvimento de fluxos internacionais de cotação e financiamento em Sales Cloud para a <strong class="text-white">Dell Financial Services</strong>, suportando operações de alto volume na América do Norte (EUA), EMEA e APJ em squads ágeis distribuídas.',
+                case3_tag: "GovTech & Enterprise",
+                case3_title: "Arquitetura Corporativa FFLib (CREA-MG)",
+                case3_desc: 'Projeto e implantação de plataformas administrativas e de gestão técnica (SGA e SGT) em Force.com aplicando o padrão <strong class="text-white">FFLib Enterprise Architecture</strong> (camadas Service, Domain e Selector) para código testável e sustentável.',
+                exp_eyebrow: "Trajetória Profissional",
+                exp_title: "Experiência Profissional",
+                role1_date: "Dez 2021 – Nov 2026",
+                role1_title: "Desenvolvedor Salesforce Sênior / Referência Técnica",
+                role1_company: "Inter (Customer Intelligence & Verticais Bancárias)",
+                role1_b1: "Liderança de decisões arquiteturais e entregas em Apex/LWC/Flow para empréstimos, crédito imobiliário, PJ e investimentos.",
+                role1_b2: "Integração de Sales, Experience e Data Cloud com microsserviços do core bancário via APIs REST.",
+                role1_b3: "Elevação da qualidade de código e governança de releases com GitLab CI/CD e desenvolvimento assistido por IA (Cursor).",
+                role2_date: "Mar 2017 – Dez 2021",
+                role2_loc: "Remoto (Global)",
+                role2_title: "Desenvolvedor Salesforce",
+                role2_company: "Stefanini (Cliente: Dell Financial Services)",
+                role2_b1: "Desenvolvimento de soluções customizadas em Sales Cloud para a Dell Financial Services na América do Norte, EMEA e APJ.",
+                role2_b2: "Evolução da aplicação DFS Financing Connect, otimizando fluxos internacionais de cotação e financiamento.",
+                role2_b3: "Atuação em equipes Scrum globalmente distribuídas sob pipelines rigorosos de CI/CD.",
+                role3_date: "Jan 2016 – Fev 2017",
+                role3_title: "Desenvolvedor Java Pleno",
+                role3_desc: "Desenvolvimento de aplicações corporativas Java EE com Hibernate e PostgreSQL em metodologia Scrum, eliminando débitos técnicos e otimizando consultas.",
+                role4_date: "Mai 2014 – Dez 2015",
+                role4_title: "Desenvolvedor Salesforce",
+                role4_desc: "Construção dos sistemas centrais de gestão administrativa e técnica (SGA e SGT) em Force.com utilizando Apex, SOQL e FFLib Enterprise Architecture.",
+                role5_date: "Fev 2008 – Mai 2014",
+                role5_loc: "Corporativo & Mineração",
+                role5_title: "Base em Engenharia de Software (6+ Anos)",
+                role5_desc: "Sólida experiência em Java EE (JSF, EJB, Hibernate, JBoss), C#, .NET, Oracle e SQL Server, incluindo sistemas de gestão de mineração para a Vale Carajás.",
+                cert_eyebrow: "Credenciais Verificadas",
+                cert_title: "Certificações",
+                cert1_desc: "Salesforce • Apex, LWC, Visualforce & Modelagem de Dados",
+                cert2_desc: "Salesforce • Arquitetura Declarativa, Flows & Segurança",
+                cert3_desc: "Salesforce • Governança de Org, Automação & Controle de Acesso",
+                cert4_desc: "Copado • DevOps Salesforce & Gestão de Releases",
+                edu_eyebrow: "Formação Acadêmica",
+                edu_title: "Educação & Idiomas",
+                edu1_date: "Mar 2026 – Presente",
+                edu1_title: "Pós-Graduação Lato Sensu em Inteligência Artificial e Computacional",
+                edu2_title: "Bacharelado em Sistemas de Informação",
+                edu3_title: "Cursos Técnicos em Informática e Eletrônica",
+                lang_box_title: "Idiomas",
+                lang_box_sub: "Pronto para Colaboração Internacional",
+                lang_pt: 'Português <span class="text-xs text-slate-400">(Nativo)</span>',
+                lang_en: 'Inglês <span class="text-xs text-slate-400">(Profissional / Intermediário)</span>',
+                footer_title: "Procurando um Engenheiro Salesforce Sênior?",
+                footer_desc: "Vamos conversar sobre como minha experiência em arquitetura Salesforce corporativa, integrações bancárias e IA aplicada pode agregar valor ao seu time.",
+                footer_btn: "Enviar mensagem no LinkedIn",
+                footer_copy: "© 2026 Wagner Luís Silva. Desenvolvido para posições Sênior em Salesforce & Arquitetura de Software."
+            },
+            es: {
+                page_title: "Wagner Luís Silva | Desarrollador Salesforce Senior & Arquitecto de Software",
+                nav_about: "Sobre mí",
+                nav_stack: "Tecnologías",
+                nav_impact: "Impacto Clave",
+                nav_exp: "Experiencia",
+                nav_certs: "Certificaciones",
+                nav_connect: "Conectar",
+                hero_badge: "Disponible para Roles Senior / Tech Lead Salesforce (Remoto / Global)",
+                hero_subtitle: "Desarrollador Salesforce Senior e Ingeniero de Software Empresarial",
+                hero_summary: 'Casi <strong class="text-white">18 años de experiencia en ingeniería de TI</strong> diseñando arquitecturas empresariales escalables y de misión crítica en banca, servicios financieros y sector gubernamental — incluyendo <strong class="text-white">más de 6 años especializado en el ecosistema Salesforce</strong> (Apex, LWC, Data Cloud, Experience Cloud e integraciones REST). Actualmente cursando una Especialización de Posgrado en <strong class="text-sky-400">Inteligencia Artificial y Computacional (UFV)</strong>.',
+                hero_btn_linkedin: "Perfil de LinkedIn",
+                hero_btn_explore: "Explorar Impacto Arquitectónico",
+                hero_location: "Minas Gerais, Brasil (Equipos Globales Distribuidos)",
+                metric_1_val: "~18 Años",
+                metric_1_lbl: "Ingeniería de TI Empresarial",
+                metric_2_val: "6+ Años",
+                metric_2_lbl: "Ecosistema Salesforce",
+                metric_3_lbl: "Certificaciones Salesforce & Copado",
+                metric_4_val: "3 Regiones",
+                metric_4_lbl: "Entregas NA, EMEA y APJ",
+                stack_eyebrow: "Stack Tecnológico",
+                stack_title: "Competencias Principales",
+                stack_c1_title: "Ecosistema Salesforce",
+                stack_c2_title: "Arquitectura de Software",
+                stack_c3_title: "DevOps y Bases de Datos",
+                stack_c4_title: "IA y Entrega Ágil",
+                arch_eyebrow: "Soluciones Empresariales",
+                arch_title: "Hitos de Arquitectura",
+                arch_subtitle: "Sistemas empresariales de alto impacto diseñados para escalabilidad, cumplimiento e integración multi-cloud.",
+                case1_tag: "Banca Digital",
+                case1_title: "Integración Bancaria Multi-Vertical y Data Cloud",
+                case1_desc: 'Referente Técnico en <strong class="text-white">Inter</strong>, arquitectando soluciones en Apex, LWC y Flow para préstamos, hipotecas, financiamiento automotriz, banca corporativa e inversiones. Integración de Sales, Experience y Data Cloud con microservicios bancarios mediante APIs REST.',
+                case2_tag: "FinTech Global",
+                case2_title: "DFS Financing Connect (Despliegue Global)",
+                case2_desc: 'Ingeniería de flujos internacionales de cotización y financiamiento en Sales Cloud para <strong class="text-white">Dell Financial Services</strong>, soportando operaciones de alto volumen en Norteamérica (EE. UU.), EMEA y APJ dentro de equipos ágiles distribuidos.',
+                case3_tag: "GovTech & Enterprise",
+                case3_title: "Arquitectura Empresarial FFLib (CREA-MG)",
+                case3_desc: 'Diseño e implementación de plataformas administrativas y de gestión técnica (SGA y SGT) en Force.com aplicando el patrón <strong class="text-white">FFLib Enterprise Architecture</strong> (capas Service, Domain y Selector) para código mantenible y comprobable.',
+                exp_eyebrow: "Trayectoria Profesional",
+                exp_title: "Experiencia Profesional",
+                role1_date: "Dic 2021 – Nov 2026",
+                role1_title: "Desarrollador Salesforce Senior / Referente Técnico",
+                role1_company: "Inter (Inteligencia de Clientes y Verticales Bancarias)",
+                role1_b1: "Liderazgo de decisiones de arquitectura y entregas en Apex/LWC/Flow para préstamos, hipotecas, banca PYME e inversiones.",
+                role1_b2: "Integración de Sales, Experience y Data Cloud con microservicios del core bancario mediante APIs REST.",
+                role1_b3: "Mejora de la calidad del código y gobernanza de entregas mediante GitLab CI/CD y desarrollo asistido por IA (Cursor).",
+                role2_date: "Mar 2017 – Dic 2021",
+                role2_loc: "Remoto (Global)",
+                role2_title: "Desarrollador Salesforce",
+                role2_company: "Stefanini (Cliente: Dell Financial Services)",
+                role2_b1: "Desarrollo de soluciones personalizadas en Sales Cloud para Dell Financial Services en Norteamérica, EMEA y APJ.",
+                role2_b2: "Optimización de la aplicación DFS Financing Connect, agilizando flujos internacionales de cotización y financiamiento.",
+                role2_b3: "Colaboración en equipos Scrum distribuidos globalmente bajo estrictos pipelines de CI/CD.",
+                role3_date: "Ene 2016 – Feb 2017",
+                role3_title: "Desarrollador Java Semi-Senior",
+                role3_desc: "Desarrollo de aplicaciones empresariales Java EE con Hibernate y PostgreSQL bajo metodologías Scrum, resolviendo deuda técnica y optimizando consultas.",
+                role4_date: "May 2014 – Dic 2015",
+                role4_title: "Desarrollador Salesforce",
+                role4_desc: "Construcción de los sistemas centrales de gestión administrativa y técnica (SGA y SGT) en Force.com utilizando Apex, SOQL y FFLib Enterprise Architecture.",
+                role5_date: "Feb 2008 – May 2014",
+                role5_loc: "Empresarial y Minería",
+                role5_title: "Base en Ingeniería de Software (6+ Años)",
+                role5_desc: "Sólida experiencia en Java EE (JSF, EJB, Hibernate, JBoss), C#, .NET, Oracle y SQL Server, incluyendo sistemas de gestión minera para Vale Carajás.",
+                cert_eyebrow: "Credenciales Verificadas",
+                cert_title: "Certificaciones",
+                cert1_desc: "Salesforce • Apex, LWC, Visualforce y Modelado de Datos",
+                cert2_desc: "Salesforce • Arquitectura Declarativa, Flows y Seguridad",
+                cert3_desc: "Salesforce • Gobernanza de Org, Automatización y Control de Acceso",
+                cert4_desc: "Copado • DevOps en Salesforce y Gestión de Releases",
+                edu_eyebrow: "Formación Académica",
+                edu_title: "Educación e Idiomas",
+                edu1_date: "Mar 2026 – Presente",
+                edu1_title: "Especialización de Posgrado en Inteligencia Artificial e Inteligencia Computacional",
+                edu2_title: "Licenciatura en Sistemas de Información",
+                edu3_title: "Diplomas Técnicos en Informática y Electrónica",
+                lang_box_title: "Idiomas",
+                lang_box_sub: "Listo para Colaboración Internacional",
+                lang_pt: 'Portugués <span class="text-xs text-slate-400">(Nativo)</span>',
+                lang_en: 'Inglés <span class="text-xs text-slate-400">(Profesional / Intermedio)</span>',
+                footer_title: "¿Buscas un Ingeniero Salesforce Senior?",
+                footer_desc: "Conversemos sobre cómo mi experiencia en arquitectura empresarial Salesforce, integraciones bancarias e IA aplicada puede aportar valor a tu equipo.",
+                footer_btn: "Enviar mensaje en LinkedIn",
+                footer_copy: "© 2026 Wagner Luís Silva. Desarrollado para roles Senior de Salesforce y Arquitectura de Software."
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            document.documentElement.lang = lang;
+            document.title = dict.page_title;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Update active button state
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + lang);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Persist user selection
+            try {
+                localStorage.setItem('preferred_lang', lang);
+            } catch (e) {}
+        }
+
+        // Load saved language or detect browser language on initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            let initialLang = 'en';
+            try {
+                const saved = localStorage.getItem('preferred_lang');
+                if (saved && translations[saved]) {
+                    initialLang = saved;
+                } else {
+                    const browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
+                    if (translations[browserLang]) {
+                        initialLang = browserLang;
+                    }
+                }
+            } catch (e) {}
+            setLanguage(initialLang);
+        });
+    </script>
+</body>
+</html>
